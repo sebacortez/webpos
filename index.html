@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WebPos — Sistema de Punto de Venta a Medida</title>
   <meta name="description" content="Todo lo que tu negocio necesita, sin lo que no. WebPos es un sistema de punto de venta hecho a medida: POS, caja, inventario, clientes y reportería con IA." />
-  <meta name="theme-color" content="#F2EFE7" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="canonical" href="https://webpos.cl/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://webpos.cl/" />
@@ -20,365 +20,426 @@
     gtag('js', new Date());
     gtag('config', 'G-GVZX7CR4J3');
   </script>
-  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3" />
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2')}
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
     *,*::before,*::after{box-sizing:border-box}
     :root{
-      --paper:#F2EFE7;--paper-2:#E9E5DA;--card:#FFFDF8;--ink:#17160F;--text:#3F3C33;--muted:#5E5A4E;
-      --rule:#CFC9B8;--rule-2:#A8A291;--accent:#2340CF;--marker:#F5CF3F;
-      --display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+      --paper:#FFFFFF;      /* papel de boleta */
+      --counter:#F1F0F6;    /* mesón */
+      --ink:#1C1838;        /* tinta */
+      --text:#3F3B5C;
+      --muted:#5D5978;
+      --rule:#DAD7E6;
+      --brand:#4B2FD6;      /* tinta de timbre */
+      --brand-dark:#3A21B5;
+      --tag:#E4DFFF;        /* lila */
+      --ok:#12805C;         /* pagado */
+      --font:'Archivo',system-ui,sans-serif;
+      --receipt:'JetBrains Mono',ui-monospace,monospace;
+      --wide:125%;
     }
-    html{scroll-behavior:smooth;scroll-padding-top:20px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    html{scroll-behavior:smooth;scroll-padding-top:16px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
     img{max-width:100%;display:block}
-    a{color:var(--ink)}a:hover{color:var(--accent)}
-    h1,h2,h3{font-family:var(--display);margin:0}
-    p{margin:0}
-    .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-    .mono{font-family:var(--mono)}
-    .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-    .mk{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 92%,transparent 92%);padding:0 .08em}
-    .h2{font-weight:800;font-size:clamp(36px,4.4vw,56px);line-height:1;letter-spacing:-.03em}
-    .lead{font-size:17px;line-height:1.6;color:var(--text)}
-    .btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:6px;transition:transform .15s}
-    .btn:hover{transform:translateY(-1px)}
-    .btn-ink{background:var(--ink);color:var(--paper);padding:12px 20px;font-size:15px}
-    .btn-ink:hover{color:var(--paper)}
-    .btn-accent{background:var(--accent);color:#fff;padding:16px 26px;font-size:17px}
-    .btn-accent:hover{color:#fff}
-    section{padding:120px 0 40px}
+    a{color:inherit}
+    h1,h2,h3,p{margin:0}
+    :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:2px}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+    .display{font-stretch:var(--wide);font-weight:800;letter-spacing:-.02em;line-height:1}
+    .h2{font-size:clamp(32px,4vw,52px)}
+    .lead{color:var(--text);max-width:34em}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:700 16px var(--font);text-decoration:none;cursor:pointer;border:2px solid var(--ink)}
+    .btn-solid{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn-solid:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+    .btn-line{background:transparent;color:var(--ink)}
+    .btn-line:hover{background:var(--counter)}
+    .block{padding:112px 0}
+    .block-counter{background:var(--counter)}
 
-    /* Header */
-    header{border-bottom:1px solid var(--rule)}
-    .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+    /* Cabecera */
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
     .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-    .logo span{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.045em;line-height:1;color:var(--ink)}
-    .nav{display:flex;gap:28px;font-size:15px}
-    .nav a{text-decoration:none}
-    .menu-btn{display:none;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;cursor:pointer;align-items:center;justify-content:center}
+    .logo span{font-stretch:var(--wide);font-weight:800;font-size:22px;letter-spacing:-.03em}
+    .nav{display:flex;gap:30px}
+    .nav a{text-decoration:none;font-weight:500}
+    .nav a:hover{text-decoration:underline;text-underline-offset:5px}
+    .menu-btn{display:none;width:48px;height:48px;border:2px solid var(--ink);border-radius:4px;background:transparent;cursor:pointer;align-items:center;justify-content:center}
     @media (max-width:880px){
-      .nav{display:none;position:absolute;left:0;right:0;top:70px;z-index:20;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px 32px 16px}
-      .nav.open{display:flex}
-      .nav a{padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px}
-      .menu-btn{display:inline-flex}
-      .bar .btn-ink{display:none}
       header{position:relative}
+      .nav{display:none;position:absolute;left:0;right:0;top:84px;z-index:20;flex-direction:column;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:4px 32px 16px}
+      .nav.open{display:flex}
+      .nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+      .menu-btn{display:inline-flex}
+      .bar .btn{display:none}
     }
 
-    /* Hero */
-    .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:88px 32px 56px}
-    .hero-copy{flex:999 1 560px;min-width:0}
-    .hero h1{font-weight:800;font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:-.035em;margin-top:28px}
-    .hero-sub{margin-top:32px;max-width:540px;font-size:19px;line-height:1.6;color:var(--text)}
-    .hero-cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+    /* Portada */
+    .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:64px;padding-bottom:112px}
+    .hero h1{font-size:clamp(38px,4.7vw,66px);line-height:1;text-wrap:balance}
+    .display{text-wrap:balance}
+    .hero-sub{margin-top:28px;font-size:19px}
+    .hero-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
     .hero-cta .wa{font-weight:600;text-underline-offset:5px}
-    .hero-proof{margin-top:44px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-    .ticket-col{flex:1 1 340px;display:flex;justify-content:center}
-    .ticket{width:330px;max-width:100%;background:var(--card);padding:28px 26px 40px;transform:rotate(2.2deg);box-shadow:0 1px 0 var(--rule),0 24px 40px -24px rgba(23,22,15,.45);font-family:var(--mono);font-size:13px;line-height:1.55;
-      -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) bottom/16px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) bottom/16px 100% repeat-x}
-    .ticket .c{text-align:center}.ticket .m{color:var(--muted)}
-    .ticket hr{border:0;border-top:1px dashed var(--rule-2);margin:14px 0 10px}
-    .ticket .l{display:flex;justify-content:space-between;gap:12px}
-    .ticket .l+.l{margin-top:6px}
-    .ticket .tot{font-weight:700;font-size:17px;margin-top:8px}
+    .hero-incl{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);color:var(--muted);font-size:15px;max-width:34em}
+    @media (max-width:960px){.hero{grid-template-columns:1fr;gap:48px;padding-top:40px}}
 
-    /* Screens */
-    .frame{border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
-    .shot{display:block;width:100%;height:auto;aspect-ratio:2000/1070;object-fit:cover}
-    .big-shot .frame{box-shadow:10px 10px 0 var(--ink)}
-    .caption{margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+    /* Caja interactiva */
+    .pos{background:var(--counter);border-radius:10px;padding:22px}
+    .pos-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+    .pos-head h2{font-size:17px;font-weight:700}
+    .pos-head p{font-size:14px;color:var(--muted)}
+    .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .prod{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;font:500 15px/1.3 var(--font);color:var(--ink);cursor:pointer}
+    .prod:hover{border-color:var(--ink)}
+    .prod:active{transform:translateY(1px)}
+    .prod b{font-weight:700}
+    .receipt{position:relative;margin-top:16px;background:var(--paper);padding:20px 20px 30px;font-family:var(--receipt);font-size:13px;line-height:1.55;box-shadow:0 18px 30px -22px rgba(28,24,56,.5);
+      -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 5.5px,#000 6px) bottom/14px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,transparent 5.5px,#000 6px) bottom/14px 100% repeat-x}
+    .receipt .c{text-align:center}
+    .receipt .m{color:var(--muted)}
+    .receipt hr{border:0;border-top:1px dashed #A29EBB;margin:12px 0 10px}
+    .receipt .l{display:flex;justify-content:space-between;gap:12px}
+    .receipt .l+.l{margin-top:4px}
+    .receipt .tot{font-weight:700;font-size:16px;margin-top:6px}
+    .lines{min-height:4.6em}
+    .lines .new{animation:print .6s ease-out}
+    @keyframes print{from{background:var(--tag)}to{background:transparent}}
+    .empty{color:var(--muted)}
+    .pos-actions{margin-top:14px;display:flex;gap:8px}
+    .pos-actions .btn{flex:1;min-height:46px;font-size:15px}
+    .paid{color:var(--ok);font-weight:700}
+    .stamp{position:absolute;left:34%;bottom:84px;padding:6px 12px;border:3px solid var(--brand);border-radius:6px;color:var(--brand);font:800 22px/1 var(--font);font-stretch:var(--wide);letter-spacing:.02em;transform:rotate(-9deg);opacity:.88;pointer-events:none;animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+    @keyframes stamp{from{transform:rotate(-9deg) scale(1.6);opacity:0}}
+    .pos-note{margin-top:10px;font-size:14px;color:var(--muted)}
 
     /* Rubros */
-    .rubros{margin-top:96px;background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-    .rubros .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;padding-top:22px;padding-bottom:22px}
-    .rubros .r{font-family:var(--display);font-weight:600;font-size:22px}
-    .rubros .eyebrow{font-size:12px}
+    .rubros{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+    .rubros p{padding:22px 0;font-size:18px;color:var(--text)}
+    .rubros strong{color:var(--ink);font-weight:700}
 
-    /* Funciones */
-    .split{display:flex;flex-wrap:wrap;gap:48px}
-    .split-head{flex:1 1 300px}
-    .split-body{flex:999 1 620px;min-width:0;border-top:1.5px solid var(--ink)}
-    .label-accent{color:var(--accent);margin-bottom:18px}
-    .row{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px 12px;border-bottom:1px solid var(--rule);transition:background .15s}
-    .row:hover{background:var(--paper-2)}
-    .row .n{font-family:var(--mono);font-size:14px;color:var(--muted);width:28px;padding-top:6px}
-    .row .b{flex:1 1 380px;min-width:0}
-    .row h3{font-weight:600;font-size:26px;letter-spacing:-.015em}
-    .row p{margin-top:10px;font-size:16px;color:var(--text);max-width:560px}
-    .row .t{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:10px;white-space:nowrap}
-    .ia{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--marker);font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 8px;border-radius:3px;letter-spacing:.04em}
+    /* Un día con WebPos */
+    .day{margin-top:64px;border-top:2px solid var(--ink)}
+    .hour{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,300px);gap:24px 40px;padding:32px 0;border-bottom:1px solid var(--rule)}
+    .hour time{font-stretch:var(--wide);font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1}
+    .hour h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
+    .hour p{margin-top:8px;color:var(--text);max-width:36em}
+    .hour .mods{color:var(--muted);font-size:15px;padding-top:6px}
+    .ia{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:3px;background:var(--tag);color:var(--brand);font-size:14px;font-weight:700;vertical-align:4px}
+    @media (max-width:860px){.hour{grid-template-columns:1fr;gap:10px}.hour time{font-size:28px}}
 
-    /* Sistema */
-    .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
-    .head-row .lead{max-width:380px}
-    .viewer{margin-top:48px;display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
-    .tabs{flex:1 1 200px;display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
-    .tab{text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:14px 4px;min-height:48px;cursor:pointer;font-family:var(--mono);font-size:14px;color:var(--muted);transition:padding .15s,color .15s}
-    .tab:hover{color:var(--ink)}
-    .tab[aria-selected="true"]{color:var(--ink);font-weight:700;box-shadow:inset 4px 0 0 var(--accent);padding-left:18px}
-    .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-    .screen{flex:999 1 640px;min-width:0}
-    .screen-bar{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--card)}
+    /* Visor */
+    .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+    .head-row .lead{max-width:26em}
+    .viewer{margin-top:48px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+    .tabs{display:flex;flex-direction:column}
+    .tab{text-align:left;background:none;border:0;border-radius:4px;padding:11px 14px;min-height:46px;cursor:pointer;font:500 16px var(--font);color:var(--text)}
+    .tab:hover{background:rgba(75,47,214,.08);color:var(--ink)}
+    .tab[aria-selected="true"]{background:var(--brand);color:#fff;font-weight:700}
+    .frame{border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--rule),0 30px 50px -30px rgba(28,24,56,.4)}
+    .screen-bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--muted)}
+    .shot{display:block;width:100%;height:auto;aspect-ratio:2000/1070;object-fit:cover}
     @media (max-width:900px){
-      .tabs{flex-direction:row;overflow-x:auto;border-top:0;scrollbar-width:none;flex-basis:100%}
+      .viewer{grid-template-columns:1fr}
+      .tabs{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none;padding-bottom:4px}
       .tabs::-webkit-scrollbar{display:none}
-      .tab{white-space:nowrap;border:1px solid var(--rule);border-radius:6px;margin-right:8px;padding:10px 14px;min-height:44px}
-      .tab[aria-selected="true"]{box-shadow:none;background:var(--ink);color:var(--paper);padding-left:14px}
+      .tab{white-space:nowrap;border:1px solid var(--rule);background:var(--paper)}
     }
 
-    /* Cómo */
-    .steps{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1.5px solid var(--ink)}
-    .step{padding:28px 32px 8px 0}
-    .step .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:var(--accent);letter-spacing:-.04em}
-    .step h3{margin-top:20px;font-weight:600;font-size:24px}
-    .step p{margin-top:10px;font-size:15.5px;color:var(--text)}
+    /* Cómo partimos */
+    .steps{margin:64px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:s}
+    .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:20px}
+    .steps li::before{content:counter(s);display:block;font-stretch:var(--wide);font-weight:800;font-size:48px;line-height:1;margin-bottom:18px}
+    .steps h3{font-size:21px;font-weight:700}
+    .steps p{margin-top:8px;font-size:16px;color:var(--text)}
+    @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
-    /* Precios */
-    .plans{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:start}
-    .plan{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:32px;display:flex;flex-direction:column}
-    .plan.pop{background:var(--accent);color:#fff;box-shadow:8px 8px 0 var(--ink)}
-    .plan-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-    .tag-pop{background:var(--marker);color:var(--ink);padding:4px 8px;border-radius:3px;font-weight:700;font-size:11px}
-    .price{margin-top:26px;font-family:var(--display);font-weight:800;font-size:60px;line-height:1;letter-spacing:-.04em}
-    .price small{font-size:20px;font-weight:600;letter-spacing:0}
-    .clp{margin-top:10px;font-family:var(--mono);font-size:13px;opacity:.75}
-    .scope{margin-top:6px;font-size:15px;opacity:.85}
-    .plan hr{border:0;border-top:1.5px dashed currentColor;opacity:.35;margin:24px 0 20px}
-    .plan ul{list-style:none;margin:0;padding:0}
-    .plan li{display:flex;gap:10px;font-size:15.5px;line-height:1.5;padding:5px 0}
-    .plan li::before{content:'+';font-family:var(--mono)}
-    .plan .btn{margin-top:28px;text-align:center;padding:15px;font-size:16px;border:1.5px solid var(--ink);color:var(--ink)}
-    .plan.pop .btn{background:var(--marker);border-color:var(--marker)}
-    .plan.pop .btn:hover{color:var(--ink)}
-    .promo{margin-top:36px;font-size:16px;font-weight:600}
+    /* Precios: carteles de góndola */
+    .shelf{margin-top:64px;border-top:10px solid var(--ink);border-radius:3px 3px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:28px}
+    .plan{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+    .fleje{background:var(--tag);color:var(--ink);padding:18px 22px 20px;border-radius:0 0 6px 6px;position:relative}
+        .fleje-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:18px}
+    .fleje-top em{font-style:normal;font-size:14px;font-weight:600;background:var(--brand);color:#fff;padding:3px 9px;border-radius:3px}
+    .price{margin-top:14px;display:flex;align-items:baseline;gap:8px;font-stretch:var(--wide);font-weight:800;letter-spacing:-.03em;line-height:.9}
+    .price b{font-size:clamp(60px,6.4vw,84px)}
+    .price span{font-size:19px;font-weight:700;letter-spacing:0;white-space:nowrap}
+    .clp{margin-top:12px;display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(28,24,56,.25);font-size:14px}
+    .plan-body{flex:1;display:flex;flex-direction:column;padding:22px 4px 0}
+    .scope{font-weight:700}
+    .plan ul{margin:14px 0 0;padding:0 0 0 1.1em;color:var(--text)}
+    .plan li{padding:3px 0}
+    .plan .btn{margin-top:auto;align-self:stretch}
+    .plan-body ul{margin-bottom:24px}
+    .pop .fleje{box-shadow:0 0 0 3px var(--brand)}
+    .price b{color:var(--brand)}
+    .promo{margin-top:40px;font-weight:600}
+    @media (max-width:900px){
+      .shelf{grid-template-columns:1fr;grid-template-rows:none;border-top:0;gap:48px}
+      .plan{grid-row:auto;grid-template-rows:auto 1fr}
+      .plan{border-top:10px solid var(--ink);border-radius:3px 3px 0 0}
+    }
 
     /* Contacto */
-    .contact{display:flex;flex-wrap:wrap;gap:64px;padding-bottom:120px}
-    .contact-copy{flex:1 1 380px}
-    .contact h2{font-weight:800;font-size:clamp(44px,6vw,80px);line-height:.95;letter-spacing:-.035em}
-    .phone{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;text-underline-offset:8px;text-decoration-thickness:3px;text-decoration-color:var(--marker)}
-    form{flex:999 1 520px;min-width:0;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 20px}
-    form label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}
+    .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:start}
+    .contact h2{font-size:clamp(36px,4.6vw,60px)}
+    .contact .lead{margin-top:24px}
+    .direct{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}
+    .direct p{color:var(--muted);font-size:15px}
+    .phone{display:inline-block;margin-top:6px;font-stretch:var(--wide);font-weight:800;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.02em;text-underline-offset:7px;text-decoration-thickness:3px;text-decoration-color:var(--brand)}
+    form{background:var(--paper);border-radius:10px;padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+    form label{display:flex;flex-direction:column;gap:7px;font-size:15px;font-weight:600}
     form .full{grid-column:1/-1}
-    input,select,textarea{font:inherit;font-size:15px;font-weight:400;padding:13px 14px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+    input,select,textarea{font:400 16px var(--font);padding:12px 14px;border:1px solid #B3AFC9;border-radius:4px;background:var(--paper);color:var(--ink)}
     textarea{resize:vertical;min-height:110px}
-    input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-    .submit{grid-column:1/-1;padding:17px;border:0;border-radius:6px;background:var(--accent);color:#fff;font:600 17px var(--body);cursor:pointer;transition:transform .15s}
-    .submit:hover{transform:translateY(-1px)}
-    .submit:disabled{cursor:default;transform:none}
+    input:focus,select:focus,textarea:focus{outline:3px solid var(--tag);outline-offset:0;border-color:var(--brand)}
+    .submit{grid-column:1/-1;min-height:54px;border:0;border-radius:4px;background:var(--brand);color:#fff;font:700 17px var(--font);cursor:pointer}
+    .submit:hover{background:var(--brand-dark)}
+    .submit:disabled{cursor:default}
+    .form-msg{grid-column:1/-1;font-size:15px;font-weight:600;min-height:1.5em}
+    .form-msg.ok{color:var(--ok)}.form-msg.err{color:#B3261E}
+    @media (max-width:900px){.contact{grid-template-columns:1fr;gap:48px}}
+    @media (max-width:560px){form{grid-template-columns:1fr;padding:22px}}
 
-    /* Footer */
-    footer{background:var(--ink);color:var(--paper)}
-    .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-size:15px;padding-top:56px}
-    .foot span{color:#BDB7A6}
+    /* Pie */
+    footer{background:var(--ink);color:#fff}
+    .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-top:48px;padding-bottom:48px}
+    .foot .logo span{color:#fff}
     .foot nav{display:flex;flex-wrap:wrap;gap:24px}
-    .foot a{color:var(--paper);text-decoration:none}.foot a:hover{color:var(--marker)}
-    .giant{margin-top:40px;font-family:var(--display);font-weight:800;font-size:clamp(96px,21vw,300px);line-height:.78;padding-bottom:.2em;letter-spacing:-.06em;color:var(--marker);white-space:nowrap}
-    .copy{padding-bottom:28px;font-family:var(--mono);font-size:12px;color:#BDB7A6}
+    .foot a{text-decoration:none}.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+    .copy{padding-bottom:32px;font-size:14px;color:#B9B5D3}
 
     @media (max-width:640px){
-      .wrap,.hero{padding-left:20px;padding-right:20px}
-      section{padding-top:88px}
-      .hero{padding-top:56px}
-      .ticket{transform:rotate(1.5deg)}
-      .row{padding:24px 4px}
-      .row .t{display:none}
-      form{padding:22px}
+      .wrap{padding-left:20px;padding-right:20px}
+      .block{padding:80px 0}
+      .nav{padding-left:20px;padding-right:20px}
+      .prods{grid-template-columns:1fr 1fr}
+      .pos{padding:16px}
+      .pos-head{flex-direction:column;gap:2px}
+      .pos-actions .btn{padding:0 10px;font-size:14px}
     }
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lines .new,.stamp{animation:none}}
   </style>
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
-    <a href="#top" class="logo" aria-label="webpos, inicio">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#17160F"/><path d="M10 6.5h14v21l-2.33-1.75-2.34 1.75L17 25.75l-2.33 1.75-2.34-1.75L10 27.5z" fill="#F5CF3F"/><rect x="13" y="10.5" width="8" height="2" rx="1" fill="#17160F"/><rect x="13" y="14.5" width="5" height="2" rx="1" fill="#17160F"/><rect x="13" y="19.5" width="8" height="2.8" rx="1" fill="#17160F"/></svg>
+    <a href="#top" class="logo" aria-label="WebPos, inicio">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4B2FD6"/><path d="M14 10h36v25l-8 19-10-13-10 13-8-19z" fill="#FFFFFF"/><rect x="21" y="17" width="22" height="4.5" rx="2.25" fill="#4B2FD6"/><rect x="21" y="25.5" width="13" height="4.5" rx="2.25" fill="#4B2FD6"/></svg>
       <span>webpos</span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#funciones">Funciones</a>
+      <a href="#dia">Funciones</a>
       <a href="#sistema">El sistema</a>
       <a href="#como">Cómo partimos</a>
       <a href="#precios">Precios</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn btn-ink" href="#contacto">Pedir demo</a>
+    <a class="btn btn-solid" href="#contacto">Pedir demo</a>
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17160F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1838" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Sistema de punto de venta · hecho a medida</p>
-      <h1>Todo lo que tu negocio necesita. <span class="mk">Sin lo que no.</span></h1>
-      <p class="hero-sub">WebPos es un sistema de gestión comercial hecho a la medida de tu negocio. Sin funciones de relleno, sin costos ocultos, sin curva de aprendizaje interminable. Para comercios pequeños, medianos y grandes.</p>
+    <div>
+      <h1 class="display">Todo lo que tu negocio necesita. Sin lo que no.</h1>
+      <p class="hero-sub lead">WebPos es un sistema de punto de venta hecho a la medida de tu negocio. Sin funciones de relleno, sin costos ocultos y sin una curva de aprendizaje interminable.</p>
       <div class="hero-cta">
-        <a class="btn btn-accent" href="#contacto">Quiero una demo →</a>
-        <a class="wa" href="https://wa.me/56978974897" target="_blank" rel="noopener">o escríbenos al +569 7897 4897</a>
+        <a class="btn btn-solid" href="#contacto">Pedir demo</a>
+        <a class="wa" href="https://wa.me/56978974897" target="_blank" rel="noopener">o escríbenos por WhatsApp al <span style="white-space:nowrap">+569 7897 4897</span></a>
       </div>
-      <p class="hero-proof">Implementación incluida  /  Capacitación a tu equipo  /  Soporte continuo</p>
+      <p class="hero-incl">Todos los planes incluyen implementación, capacitación para tu equipo y soporte continuo.</p>
     </div>
-    <div class="ticket-col" aria-label="Ejemplo de boleta emitida con WebPos">
-      <div class="ticket">
-        <div class="c"><strong style="font-size:15px">WEBPOS DEMO</strong><div class="m">Sucursal Centro</div><div class="m" style="margin-top:6px">BOLETA ELECTRÓNICA · N° 000482</div></div>
-        <hr style="margin-top:16px;margin-bottom:12px" />
-        <div class="l"><span>Mouse Logitech MX Master 3S</span><span>74.990</span></div>
-        <div class="l"><span>Hub USB-C 7 en 1 4K HDMI</span><span>29.990</span></div>
-        <div class="l"><span>2 x Cable USB-C 100W 2m</span><span>19.980</span></div>
-        <hr />
-        <div class="l m"><span>Neto</span><span>105.008</span></div>
-        <div class="l m"><span>IVA 19%</span><span>19.952</span></div>
-        <div class="l tot"><span>TOTAL</span><span>$124.960</span></div>
-        <div class="l"><span>Débito</span><span>124.960</span></div>
-        <hr />
-        <div class="c m">+12 puntos para el cliente<br />¡Gracias por su compra!</div>
+
+    <div class="pos" aria-labelledby="pos-title">
+      <div class="pos-head">
+        <h2 id="pos-title">Prueba la caja</h2>
+        <p>Toca un producto para venderlo</p>
       </div>
+      <div class="prods" id="prods">
+        <button class="prod" type="button" data-name="Mouse Logitech MX Master 3S" data-price="74990"><span>Mouse MX Master 3S</span><b>$74.990</b></button>
+        <button class="prod" type="button" data-name="Hub USB-C 7 en 1" data-price="29990"><span>Hub USB-C 7 en 1</span><b>$29.990</b></button>
+        <button class="prod" type="button" data-name="Cable USB-C 100W 2m" data-price="9990"><span>Cable USB-C 100W 2m</span><b>$9.990</b></button>
+        <button class="prod" type="button" data-name="Audífonos inalámbricos" data-price="49990"><span>Audífonos inalámbricos</span><b>$49.990</b></button>
+      </div>
+      <div class="receipt" aria-live="polite">
+        <div class="c"><strong>TU NEGOCIO</strong><div class="m">Sucursal Centro</div><div class="m">Boleta electrónica N° <span id="folio">000482</span></div></div>
+        <hr />
+        <div class="lines" id="lines">
+          <div class="l"><span>Mouse Logitech MX Master 3S</span><span>74.990</span></div>
+          <div class="l"><span>Hub USB-C 7 en 1</span><span>29.990</span></div>
+          <div class="l"><span>2 x Cable USB-C 100W 2m</span><span>19.980</span></div>
+        </div>
+        <hr />
+        <div class="l m"><span>Neto</span><span id="neto">105.008</span></div>
+        <div class="l m"><span>IVA 19%</span><span id="iva">19.952</span></div>
+        <div class="l tot"><span>TOTAL</span><span id="total">$124.960</span></div>
+        <hr />
+        <div class="c m" id="foot">+12 puntos para el cliente</div>
+      </div>
+      <div class="pos-actions">
+        <button class="btn btn-solid" type="button" id="cobrar">Cobrar con débito</button>
+        <button class="btn btn-line" type="button" id="nueva">Nueva venta</button>
+      </div>
+      <p class="pos-note">El IVA y los puntos se calculan solos, como en el sistema real.</p>
     </div>
   </div>
 
-  <div class="wrap big-shot">
-    <figure style="margin:0">
-      <div class="frame"><img class="shot" src="screenshots/reportes-1.webp" alt="Pantalla de reportería de WebPos con márgenes por producto y reporte de IVA" width="2000" height="1070" fetchpriority="high" /></div>
-      <figcaption class="caption">↑ Reportería real, tomada de demo.webpos.cl — márgenes por producto y reporte de IVA del período.</figcaption>
-    </figure>
-  </div>
-
-  <div class="rubros" aria-label="Rubros">
+  <div class="rubros">
     <div class="wrap">
-      <span class="eyebrow">Ya pensado para</span>
-      <span class="r">Tecnología y electrónica</span>
-      <span class="r">Joyería y accesorios</span>
-      <span class="r">Ropa y calzado</span>
-      <span class="r">Ferretería</span>
-      <span class="r">Alimentos y bebidas</span>
-      <span class="r">Servicio técnico</span>
+      <p>Ya configurado para <strong>tecnología y electrónica</strong>, <strong>joyería y accesorios</strong>, <strong>ropa y calzado</strong>, <strong>ferretería</strong>, <strong>alimentos y bebidas</strong> y <strong>servicio técnico</strong>.</p>
     </div>
   </div>
 
-  <section id="funciones">
-    <div class="wrap split">
-      <div class="split-head">
-        <p class="eyebrow label-accent">Funciones</p>
-        <h2 class="h2">Un sistema completo que trabaja junto contigo.</h2>
-        <p class="lead" style="margin-top:24px;max-width:360px">Cada módulo resuelve una parte concreta de tu operación diaria. Nada más.</p>
-      </div>
-      <div class="split-body">
-        <div class="row"><span class="n">01</span><div class="b"><h3>Punto de venta</h3><p>Vende rápido desde cualquier pantalla. Busca productos por nombre o código, aplica descuentos, acepta múltiples medios de pago y emite boleta al instante.</p></div><span class="t">Venta presencial</span></div>
-        <div class="row"><span class="n">02</span><div class="b"><h3>Caja diaria</h3><p>Abre y cierra la caja con monto inicial. Al cerrar, WebPos genera el resumen del día con totales por medio de pago, más un análisis con IA.</p></div><span class="t">Control financiero</span></div>
-        <div class="row"><span class="n">03</span><div class="b"><h3>Inventario y stock</h3><p>Stock por sucursal, alertas de stock mínimo, ajustes manuales y traspasos entre locales. Todo en tiempo real.</p></div><span class="t">Multi-sucursal</span></div>
-        <div class="row"><span class="n">04</span><div class="b"><h3>Clientes</h3><p>Registra tus clientes, revisa su historial de compras y órdenes de servicio, y gestiona puntos de fidelización de forma automática.</p></div><span class="t">Fidelización</span></div>
-        <div class="row"><span class="n">05</span><div class="b"><h3>Reportería <span class="ia">IA INCLUIDA</span></h3><p>Ventas, márgenes y medios de pago. Con un clic, la IA interpreta tus resultados y te entrega recomendaciones concretas en lenguaje simple.</p></div><span class="t">Inteligencia comercial</span></div>
-        <div class="row"><span class="n">06</span><div class="b"><h3>Multi-sucursal</h3><p>Varias tiendas desde una sola cuenta: stock independiente por local, reportes consolidados, usuarios por sucursal y acceso por roles.</p></div><span class="t">Escalable</span></div>
+  <section id="dia" class="block">
+    <div class="wrap">
+      <h2 class="display h2">Un día en tu local, con WebPos.</h2>
+      <p class="lead" style="margin-top:22px">Cada módulo resuelve una parte concreta de la operación diaria. Nada más.</p>
+      <div class="day">
+        <div class="hour">
+          <time>09:00</time>
+          <div><h3>Abres la caja</h3><p>Registras el monto inicial y la caja queda lista. Cada venta, retiro y medio de pago queda asociado a ese turno.</p></div>
+          <p class="mods">Caja diaria</p>
+        </div>
+        <div class="hour">
+          <time>11:30</time>
+          <div><h3>Vendes rápido</h3><p>Buscas el producto por nombre o código, aplicas descuentos, aceptas varios medios de pago y emites la boleta al instante. El cliente suma puntos sin que nadie haga nada.</p></div>
+          <p class="mods">Punto de venta, Clientes</p>
+        </div>
+        <div class="hour">
+          <time>16:00</time>
+          <div><h3>Repones antes de quedarte sin stock</h3><p>Ves el stock por sucursal en tiempo real, recibes alertas de stock mínimo y traspasas productos entre locales.</p></div>
+          <p class="mods">Inventario, Multi-sucursal</p>
+        </div>
+        <div class="hour">
+          <time>20:00</time>
+          <div><h3>Cierras la caja <span class="ia">con IA</span></h3><p>WebPos arma el resumen del día con totales por medio de pago y te explica en lenguaje simple qué pasó y qué conviene revisar.</p></div>
+          <p class="mods">Caja diaria, Reportería</p>
+        </div>
+        <div class="hour">
+          <time>Fin de mes</time>
+          <div><h3>Revisas márgenes e IVA</h3><p>Ventas, márgenes por producto y el reporte de IVA del período en un solo lugar. Con un clic, la IA te entrega recomendaciones concretas.</p></div>
+          <p class="mods">Reportería, Órdenes de compra</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="sistema">
+  <section id="sistema" class="block block-counter">
     <div class="wrap">
       <div class="head-row">
-        <h2 class="h2">Míralo en acción.</h2>
+        <h2 class="display h2">Míralo en acción.</h2>
         <p class="lead">Capturas reales del sistema funcionando. Lo que ves es lo que obtienes.</p>
       </div>
       <div class="viewer">
         <div class="tabs" role="tablist" aria-label="Módulos de WebPos">
-          <button class="tab" role="tab" aria-selected="true" data-src="dashboard">01  Dashboard</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="caja">02  Caja</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="clientes">03  Clientes</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="productos">04  Productos</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="inventario">05  Inventario</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="ordenes-servicio">06  Órdenes de servicio</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="ordenes-compra">07  Órdenes de compra</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="reportes-1">08  Reportes</button>
-          <button class="tab" role="tab" aria-selected="false" data-src="reportes-2">09  Reportes IVA</button>
+          <button class="tab" role="tab" aria-selected="true" aria-controls="screen" data-src="dashboard">Dashboard</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="caja">Caja</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="clientes">Clientes</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="productos">Productos</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="inventario">Inventario</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="ordenes-servicio">Órdenes de servicio</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="ordenes-compra">Órdenes de compra</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="reportes-1">Reportes</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="screen" data-src="reportes-2">Reporte de IVA</button>
         </div>
-        <div class="screen">
-          <div class="frame">
-            <div class="screen-bar"><span>demo.webpos.cl</span><span id="screen-label">Dashboard</span></div>
-            <img class="shot" id="screen-img" src="screenshots/dashboard.webp" alt="Dashboard de WebPos" width="2000" height="1070" loading="lazy" />
+        <div class="frame" id="screen" role="tabpanel">
+          <div class="screen-bar"><span>demo.webpos.cl</span><span id="screen-label">Dashboard</span></div>
+          <img class="shot" id="screen-img" src="screenshots/dashboard.webp" alt="Dashboard de WebPos" width="2000" height="1070" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="block">
+    <div class="wrap">
+      <h2 class="display h2" style="max-width:15em">De cero a operativo en días, no en meses.</h2>
+      <p class="lead" style="margin-top:22px">Te acompañamos en cada paso para que tu equipo adopte el sistema sin fricciones.</p>
+      <ol class="steps">
+        <li><h3>Diagnóstico</h3><p>Entendemos cómo funciona tu negocio hoy: qué vendes, cómo cobras, cuántas personas trabajan contigo y qué quieres resolver.</p></li>
+        <li><h3>Configuración</h3><p>Cargamos tus productos, categorías, usuarios y sucursales. El sistema llega listo para usarse desde el primer día.</p></li>
+        <li><h3>Capacitación</h3><p>Entrenamos a tu equipo en lo que va a usar. Sin manuales de 200 páginas: una sesión práctica y a vender.</p></li>
+        <li><h3>Soporte continuo</h3><p>Estamos cuando nos necesites. El sistema crece con tu negocio y agregamos funciones a medida que las pidas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="precios" class="block block-counter">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="display h2">Precios claros, sin sorpresas.</h2>
+        <p class="lead">Todos los planes incluyen implementación y capacitación. Valores en UF, IVA no incluido.</p>
+      </div>
+      <div class="shelf">
+        <div class="plan">
+          <div class="fleje">
+            <div class="fleje-top"><span>Básico</span></div>
+            <div class="price"><b>1,5</b><span>UF al mes</span></div>
+            <div class="clp"><span>≈ $57.000 al mes</span><span>+ IVA</span></div>
+          </div>
+          <div class="plan-body">
+            <p class="scope">1 sucursal, hasta 3 usuarios</p>
+            <ul><li>POS y caja diaria</li><li>Inventario y stock</li><li>Clientes e historial</li><li>Reportes básicos</li><li>Soporte por email</li></ul>
+            <a class="btn btn-line" href="#contacto" data-plan="Básico">Elegir Básico</a>
+          </div>
+        </div>
+        <div class="plan pop">
+          <div class="fleje">
+            <div class="fleje-top"><span>Profesional</span><em>El más elegido</em></div>
+            <div class="price"><b>3</b><span>UF al mes</span></div>
+            <div class="clp"><span>≈ $114.000 al mes</span><span>+ IVA</span></div>
+          </div>
+          <div class="plan-body">
+            <p class="scope">Hasta 3 sucursales, usuarios ilimitados</p>
+            <ul><li>Todo lo del plan Básico</li><li>Órdenes de servicio</li><li>Órdenes de compra</li><li>Multi-sucursal y traspasos</li><li>Reportería avanzada</li><li>Soporte prioritario</li></ul>
+            <a class="btn btn-solid" href="#contacto" data-plan="Profesional">Elegir Profesional</a>
+          </div>
+        </div>
+        <div class="plan">
+          <div class="fleje">
+            <div class="fleje-top"><span>Enterprise</span></div>
+            <div class="price"><b>5</b><span>UF al mes</span></div>
+            <div class="clp"><span>≈ $190.000 al mes</span><span>+ IVA</span></div>
+          </div>
+          <div class="plan-body">
+            <p class="scope">Cadenas y franquicias</p>
+            <ul><li>Sucursales ilimitadas</li><li>Integraciones personalizadas</li><li>Módulos a medida</li><li>SLA garantizado</li><li>Soporte dedicado</li></ul>
+            <a class="btn btn-line" href="#contacto" data-plan="Enterprise">Conversemos</a>
           </div>
         </div>
       </div>
+      <p class="promo">Pagando un año por adelantado tienes 10% de descuento.</p>
     </div>
   </section>
 
-  <section id="como">
-    <div class="wrap">
-      <h2 class="h2" style="max-width:720px">De cero a operativo en días, <span class="mk">no meses.</span></h2>
-      <p class="lead" style="margin-top:24px;max-width:520px">Te acompañamos en cada paso para que tu equipo adopte el sistema sin fricciones.</p>
-      <div class="steps">
-        <div class="step"><div class="num">01</div><h3>Diagnóstico</h3><p>Entendemos cómo funciona tu negocio hoy: qué vendes, cómo cobras, cuántas personas trabajan contigo y qué quieres resolver.</p></div>
-        <div class="step"><div class="num">02</div><h3>Configuración</h3><p>Cargamos tus productos, categorías, usuarios y sucursales. El sistema llega listo para usarse desde el primer día.</p></div>
-        <div class="step"><div class="num">03</div><h3>Capacitación</h3><p>Entrenamos a tu equipo en lo que va a usar. Sin manuales de 200 páginas: una sesión práctica y a vender.</p></div>
-        <div class="step"><div class="num">04</div><h3>Soporte continuo</h3><p>Estamos cuando nos necesites. El sistema crece con tu negocio y agregamos funciones cuando las necesites.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="precios">
-    <div class="wrap">
-      <div class="head-row">
-        <h2 class="h2">Precios claros,<br />sin sorpresas.</h2>
-        <p class="lead">Todos los planes incluyen implementación y capacitación. Valores en UF, no incluyen IVA.</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <div class="plan-top"><span>Básico</span></div>
-          <div class="price">1,5 UF<small> /mes</small></div>
-          <div class="clp">≈ $57.000 al mes</div>
-          <div class="scope">1 sucursal · hasta 3 usuarios</div>
-          <hr />
-          <ul><li>POS y caja diaria</li><li>Inventario y stock</li><li>Clientes e historial</li><li>Reportes básicos</li><li>Soporte por email</li></ul>
-          <a class="btn" href="#contacto" data-plan="Básico">Comenzar</a>
-        </div>
-        <div class="plan pop">
-          <div class="plan-top"><span>Profesional</span><span class="tag-pop">Más popular</span></div>
-          <div class="price">3 UF<small> /mes</small></div>
-          <div class="clp">≈ $114.000 al mes</div>
-          <div class="scope">Hasta 3 sucursales · usuarios ilimitados</div>
-          <hr />
-          <ul><li>Todo lo del plan Básico</li><li>Órdenes de servicio</li><li>Órdenes de compra</li><li>Multi-sucursal y traspasos</li><li>Reportería avanzada</li><li>Soporte prioritario</li></ul>
-          <a class="btn" href="#contacto" data-plan="Profesional">Quiero este plan →</a>
-        </div>
-        <div class="plan">
-          <div class="plan-top"><span>Enterprise</span></div>
-          <div class="price">5 UF<small> /mes</small></div>
-          <div class="clp">≈ $190.000 al mes</div>
-          <div class="scope">Cadenas y franquicias</div>
-          <hr />
-          <ul><li>Sucursales ilimitadas</li><li>Integraciones personalizadas</li><li>Módulos a medida</li><li>SLA garantizado</li><li>Soporte dedicado</li></ul>
-          <a class="btn" href="#contacto" data-plan="Enterprise">Conversemos</a>
-        </div>
-      </div>
-      <p class="promo"><span class="mk">10% de descuento pagando un año por adelantado.</span></p>
-    </div>
-  </section>
-
-  <section id="contacto">
+  <section id="contacto" class="block">
     <div class="wrap contact">
-      <div class="contact-copy">
-        <h2>Hablemos de tu negocio.</h2>
-        <p class="lead" style="margin-top:28px;max-width:440px">Cuéntanos qué necesitas y te mostramos en vivo cómo WebPos se adapta a tu operación. Sin compromiso, sin letra chica.</p>
-        <p class="eyebrow" style="margin:44px 0 6px;font-size:12px">WhatsApp o llamada · horario comercial</p>
-        <a class="phone" href="https://wa.me/56978974897" target="_blank" rel="noopener">+569 7897 4897</a>
+      <div>
+        <h2 class="display">Hablemos de tu negocio.</h2>
+        <p class="lead">Cuéntanos qué necesitas y te mostramos en vivo cómo WebPos se adapta a tu operación. Sin compromiso y sin letra chica.</p>
+        <div class="direct">
+          <p>Por WhatsApp o llamada, en horario comercial</p>
+          <a class="phone" href="https://wa.me/56978974897" target="_blank" rel="noopener">+569 7897 4897</a>
+        </div>
       </div>
-      <form id="contact-form">
+      <form id="contact-form" class="block-counter" novalidate>
         <label>Nombre<input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></label>
-        <label>Empresa / Negocio<input type="text" name="empresa" placeholder="Nombre del negocio" autocomplete="organization" /></label>
+        <label>Negocio<input type="text" name="empresa" placeholder="Nombre del negocio" autocomplete="organization" /></label>
         <label>Email<input type="email" name="email" placeholder="tu@negocio.cl" autocomplete="email" required /></label>
         <label>Teléfono<input type="tel" name="telefono" placeholder="+56 9 1234 5678" autocomplete="tel" /></label>
         <label class="full">Rubro
           <select name="rubro">
-            <option value="">Selecciona tu rubro…</option>
+            <option value="">Selecciona tu rubro</option>
             <option>Tecnología y electrónica</option>
             <option>Joyería y accesorios</option>
             <option>Ropa y calzado</option>
@@ -388,28 +449,29 @@
             <option>Otro</option>
           </select>
         </label>
-        <label class="full">¿Qué problema quieres resolver?<textarea name="mensaje" rows="4" placeholder="Cuéntanos cómo gestionas tu negocio hoy y qué te gustaría mejorar…"></textarea></label>
+        <label class="full">¿Qué problema quieres resolver?<textarea name="mensaje" rows="4" placeholder="Cuéntanos cómo gestionas tu negocio hoy y qué te gustaría mejorar"></textarea></label>
         <input type="hidden" name="plan" id="f-plan" />
-        <button type="submit" class="submit">Solicitar demo gratuita →</button>
+        <button type="submit" class="submit">Pedir demo gratuita</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
       </form>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <span>Sistema de punto de venta hecho a medida.</span>
-      <nav aria-label="Pie de página">
-        <a href="#funciones">Funciones</a>
-        <a href="#precios">Precios</a>
-        <a href="terminos.html">Términos</a>
-        <a href="https://wa.me/56978974897" target="_blank" rel="noopener">WhatsApp</a>
-      </nav>
-    </div>
-    <div class="giant" aria-hidden="true">webpos</div>
-    <div class="copy">© 2026 WebPos</div>
+  <div class="wrap foot">
+    <a href="#top" class="logo" aria-label="WebPos, volver arriba">
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4B2FD6"/><path d="M14 10h36v25l-8 19-10-13-10 13-8-19z" fill="#FFFFFF"/><rect x="21" y="17" width="22" height="4.5" rx="2.25" fill="#4B2FD6"/><rect x="21" y="25.5" width="13" height="4.5" rx="2.25" fill="#4B2FD6"/></svg>
+      <span>webpos</span>
+    </a>
+    <nav aria-label="Pie de página">
+      <a href="#dia">Funciones</a>
+      <a href="#precios">Precios</a>
+      <a href="terminos.html">Términos</a>
+      <a href="https://wa.me/56978974897" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
   </div>
+  <div class="wrap copy">© 2026 WebPos. Sistema de punto de venta hecho a medida.</div>
 </footer>
 
 <script>
@@ -423,12 +485,52 @@
     nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
   }));
 
-  // Vista previa del sistema
+  // Caja de prueba
+  const fmt = n => n.toLocaleString('es-CL');
+  let cart = [
+    { name: 'Mouse Logitech MX Master 3S', price: 74990, qty: 1 },
+    { name: 'Hub USB-C 7 en 1', price: 29990, qty: 1 },
+    { name: 'Cable USB-C 100W 2m', price: 9990, qty: 2 }
+  ];
+  let folio = 482, paid = false;
+  const $ = id => document.getElementById(id);
+  const cobrar = $('cobrar');
+  function render(changed) {
+    $('lines').innerHTML = cart.length
+      ? cart.map(it => `<div class="l${it.name === changed ? ' new' : ''}"><span>${it.qty > 1 ? it.qty + ' x ' : ''}${it.name}</span><span>${fmt(it.price * it.qty)}</span></div>`).join('')
+      : '<div class="empty">Sin productos todavía</div>';
+    const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+    const neto = Math.round(total / 1.19);
+    $('neto').textContent = fmt(neto);
+    $('iva').textContent = fmt(total - neto);
+    $('total').textContent = '$' + fmt(total);
+    $('folio').textContent = String(folio).padStart(6, '0');
+    const pts = Math.floor(total / 10000);
+    const st = document.querySelector('.stamp');
+    if (paid && !st) document.querySelector('.receipt').insertAdjacentHTML('beforeend', '<div class="stamp" aria-hidden="true">PAGADO</div>');
+    if (!paid && st) st.remove();
+    $('foot').innerHTML = paid
+      ? `<span class="paid">Pagado con débito</span><br>+${pts} puntos para el cliente`
+      : (total ? `+${pts} puntos para el cliente` : 'Toca un producto para empezar');
+    cobrar.disabled = !total || paid;
+    cobrar.textContent = paid ? 'Venta pagada' : 'Cobrar con débito';
+  }
+  document.querySelectorAll('.prod').forEach(b => b.addEventListener('click', () => {
+    if (paid) { cart = []; paid = false; folio++; }
+    const it = cart.find(x => x.name === b.dataset.name);
+    if (it) it.qty++; else cart.push({ name: b.dataset.name, price: +b.dataset.price, qty: 1 });
+    render(b.dataset.name);
+  }));
+  cobrar.addEventListener('click', () => { paid = true; render(); });
+  $('nueva').addEventListener('click', () => { cart = []; if (paid) folio++; paid = false; render(); });
+  render();
+
+  // Visor del sistema
   const tabs = [...document.querySelectorAll('.tab')];
-  const img = document.getElementById('screen-img'), label = document.getElementById('screen-label');
+  const img = $('screen-img'), label = $('screen-label');
   function show(i) {
     tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
-    const name = tabs[i].textContent.replace(/^\d+\s+/, '');
+    const name = tabs[i].textContent;
     img.src = 'screenshots/' + tabs[i].dataset.src + '.webp';
     img.alt = name + ' de WebPos';
     label.textContent = name;
@@ -443,28 +545,35 @@
   });
   show(0);
 
-  // Plan elegido viaja con el formulario
+  // El plan elegido viaja con el formulario
   document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
-    document.getElementById('f-plan').value = a.dataset.plan;
+    $('f-plan').value = a.dataset.plan;
   }));
 
   // Formulario (Formspree)
-  const form = document.getElementById('contact-form');
+  const form = $('contact-form'), msg = $('form-msg');
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = form.querySelector('.submit'), original = btn.textContent;
-    btn.textContent = 'Enviando…'; btn.disabled = true;
+    if (!form.checkValidity()) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'Completa tu nombre y un email válido para pedir la demo.';
+      form.querySelector(':invalid').focus();
+      return;
+    }
+    const btn = form.querySelector('.submit');
+    btn.textContent = 'Enviando…'; btn.disabled = true; msg.textContent = '';
     try {
       const res = await fetch('https://formspree.io/f/mykvvkbl', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error();
-      btn.textContent = '✓ Mensaje enviado — te contactamos pronto';
-      btn.style.background = '#1F6B4F';
+      btn.textContent = 'Demo pedida';
+      msg.className = 'form-msg ok';
+      msg.textContent = 'Recibimos tu solicitud. Te contactamos en horario comercial.';
       form.reset();
       if (window.gtag) gtag('event', 'generate_lead', { method: 'formulario_demo' });
     } catch {
-      btn.textContent = 'Error al enviar — intenta nuevamente';
-      btn.style.background = '#B3261E'; btn.disabled = false;
-      setTimeout(() => { btn.textContent = original; btn.style.background = ''; }, 4000);
+      btn.textContent = 'Pedir demo gratuita'; btn.disabled = false;
+      msg.className = 'form-msg err';
+      msg.textContent = 'No pudimos enviar el formulario. Inténtalo de nuevo o escríbenos por WhatsApp.';
     }
   });
 </script>
