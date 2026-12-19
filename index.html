@@ -20,10 +20,10 @@
     gtag('js', new Date());
     gtag('config', 'G-GVZX7CR4J3');
   </script>
-  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=2" />
+  <link rel="icon" href="favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3" />
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2')}
@@ -31,14 +31,16 @@
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
     *,*::before,*::after{box-sizing:border-box}
     :root{
-      --paper:#FFFFFF;      /* blanco boleta */
-      --counter:#EEF1F4;    /* gris mesón */
-      --ink:#15233A;        /* azul tinta */
-      --text:#3A4659;
-      --muted:#5B6678;
-      --rule:#D5DBE3;
-      --tag:#F5CF3F;        /* amarillo cartel */
-      --ok:#12805C;         /* caja cuadrada */
+      --paper:#FFFFFF;      /* papel de boleta */
+      --counter:#F1F0F6;    /* mesón */
+      --ink:#1C1838;        /* tinta */
+      --text:#3F3B5C;
+      --muted:#5D5978;
+      --rule:#DAD7E6;
+      --brand:#4B2FD6;      /* tinta de timbre */
+      --brand-dark:#3A21B5;
+      --tag:#E4DFFF;        /* lila */
+      --ok:#12805C;         /* pagado */
       --font:'Archivo',system-ui,sans-serif;
       --receipt:'JetBrains Mono',ui-monospace,monospace;
       --wide:125%;
@@ -48,14 +50,14 @@
     img{max-width:100%;display:block}
     a{color:inherit}
     h1,h2,h3,p{margin:0}
-    :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+    :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:2px}
     .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
     .display{font-stretch:var(--wide);font-weight:800;letter-spacing:-.02em;line-height:1}
     .h2{font-size:clamp(32px,4vw,52px)}
     .lead{color:var(--text);max-width:34em}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:700 16px var(--font);text-decoration:none;cursor:pointer;border:2px solid var(--ink)}
-    .btn-solid{background:var(--ink);color:#fff}
-    .btn-solid:hover{background:#0B1628}
+    .btn-solid{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn-solid:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
     .btn-line{background:transparent;color:var(--ink)}
     .btn-line:hover{background:var(--counter)}
     .block{padding:112px 0}
@@ -98,11 +100,11 @@
     .prod:hover{border-color:var(--ink)}
     .prod:active{transform:translateY(1px)}
     .prod b{font-weight:700}
-    .receipt{margin-top:16px;background:var(--paper);padding:20px 20px 30px;font-family:var(--receipt);font-size:13px;line-height:1.55;box-shadow:0 18px 30px -22px rgba(21,35,58,.55);
+    .receipt{position:relative;margin-top:16px;background:var(--paper);padding:20px 20px 30px;font-family:var(--receipt);font-size:13px;line-height:1.55;box-shadow:0 18px 30px -22px rgba(28,24,56,.5);
       -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 5.5px,#000 6px) bottom/14px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,transparent 5.5px,#000 6px) bottom/14px 100% repeat-x}
     .receipt .c{text-align:center}
     .receipt .m{color:var(--muted)}
-    .receipt hr{border:0;border-top:1px dashed #9AA4B2;margin:12px 0 10px}
+    .receipt hr{border:0;border-top:1px dashed #A29EBB;margin:12px 0 10px}
     .receipt .l{display:flex;justify-content:space-between;gap:12px}
     .receipt .l+.l{margin-top:4px}
     .receipt .tot{font-weight:700;font-size:16px;margin-top:6px}
@@ -113,6 +115,8 @@
     .pos-actions{margin-top:14px;display:flex;gap:8px}
     .pos-actions .btn{flex:1;min-height:46px;font-size:15px}
     .paid{color:var(--ok);font-weight:700}
+    .stamp{position:absolute;left:34%;bottom:84px;padding:6px 12px;border:3px solid var(--brand);border-radius:6px;color:var(--brand);font:800 22px/1 var(--font);font-stretch:var(--wide);letter-spacing:.02em;transform:rotate(-9deg);opacity:.88;pointer-events:none;animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+    @keyframes stamp{from{transform:rotate(-9deg) scale(1.6);opacity:0}}
     .pos-note{margin-top:10px;font-size:14px;color:var(--muted)}
 
     /* Rubros */
@@ -127,7 +131,7 @@
     .hour h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
     .hour p{margin-top:8px;color:var(--text);max-width:36em}
     .hour .mods{color:var(--muted);font-size:15px;padding-top:6px}
-    .ia{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:3px;background:var(--tag);font-size:14px;font-weight:700;vertical-align:4px}
+    .ia{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:3px;background:var(--tag);color:var(--brand);font-size:14px;font-weight:700;vertical-align:4px}
     @media (max-width:860px){.hour{grid-template-columns:1fr;gap:10px}.hour time{font-size:28px}}
 
     /* Visor */
@@ -136,9 +140,9 @@
     .viewer{margin-top:48px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
     .tabs{display:flex;flex-direction:column}
     .tab{text-align:left;background:none;border:0;border-radius:4px;padding:11px 14px;min-height:46px;cursor:pointer;font:500 16px var(--font);color:var(--text)}
-    .tab:hover{background:rgba(21,35,58,.06);color:var(--ink)}
-    .tab[aria-selected="true"]{background:var(--ink);color:#fff;font-weight:700}
-    .frame{border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--rule),0 30px 50px -30px rgba(21,35,58,.45)}
+    .tab:hover{background:rgba(75,47,214,.08);color:var(--ink)}
+    .tab[aria-selected="true"]{background:var(--brand);color:#fff;font-weight:700}
+    .frame{border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--rule),0 30px 50px -30px rgba(28,24,56,.4)}
     .screen-bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--muted)}
     .shot{display:block;width:100%;height:auto;aspect-ratio:2000/1070;object-fit:cover}
     @media (max-width:900px){
@@ -162,18 +166,19 @@
     .plan{display:grid;grid-row:span 2;grid-template-rows:subgrid}
     .fleje{background:var(--tag);color:var(--ink);padding:18px 22px 20px;border-radius:0 0 6px 6px;position:relative}
         .fleje-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:18px}
-    .fleje-top em{font-style:normal;font-size:14px;font-weight:600;background:var(--ink);color:#fff;padding:3px 9px;border-radius:3px}
+    .fleje-top em{font-style:normal;font-size:14px;font-weight:600;background:var(--brand);color:#fff;padding:3px 9px;border-radius:3px}
     .price{margin-top:14px;display:flex;align-items:baseline;gap:8px;font-stretch:var(--wide);font-weight:800;letter-spacing:-.03em;line-height:.9}
     .price b{font-size:clamp(60px,6.4vw,84px)}
     .price span{font-size:19px;font-weight:700;letter-spacing:0;white-space:nowrap}
-    .clp{margin-top:12px;display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(21,35,58,.3);font-size:14px}
+    .clp{margin-top:12px;display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(28,24,56,.25);font-size:14px}
     .plan-body{flex:1;display:flex;flex-direction:column;padding:22px 4px 0}
     .scope{font-weight:700}
     .plan ul{margin:14px 0 0;padding:0 0 0 1.1em;color:var(--text)}
     .plan li{padding:3px 0}
     .plan .btn{margin-top:auto;align-self:stretch}
     .plan-body ul{margin-bottom:24px}
-    .pop .fleje{box-shadow:0 0 0 3px var(--ink)}
+    .pop .fleje{box-shadow:0 0 0 3px var(--brand)}
+    .price b{color:var(--brand)}
     .promo{margin-top:40px;font-weight:600}
     @media (max-width:900px){
       .shelf{grid-template-columns:1fr;grid-template-rows:none;border-top:0;gap:48px}
@@ -187,15 +192,15 @@
     .contact .lead{margin-top:24px}
     .direct{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}
     .direct p{color:var(--muted);font-size:15px}
-    .phone{display:inline-block;margin-top:6px;font-stretch:var(--wide);font-weight:800;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.02em;text-underline-offset:7px;text-decoration-thickness:3px;text-decoration-color:var(--tag)}
+    .phone{display:inline-block;margin-top:6px;font-stretch:var(--wide);font-weight:800;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.02em;text-underline-offset:7px;text-decoration-thickness:3px;text-decoration-color:var(--brand)}
     form{background:var(--paper);border-radius:10px;padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
     form label{display:flex;flex-direction:column;gap:7px;font-size:15px;font-weight:600}
     form .full{grid-column:1/-1}
-    input,select,textarea{font:400 16px var(--font);padding:12px 14px;border:1px solid #AEB7C4;border-radius:4px;background:var(--paper);color:var(--ink)}
+    input,select,textarea{font:400 16px var(--font);padding:12px 14px;border:1px solid #B3AFC9;border-radius:4px;background:var(--paper);color:var(--ink)}
     textarea{resize:vertical;min-height:110px}
-    input:focus,select:focus,textarea:focus{outline:3px solid var(--tag);outline-offset:0;border-color:var(--ink)}
-    .submit{grid-column:1/-1;min-height:54px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:700 17px var(--font);cursor:pointer}
-    .submit:hover{background:#0B1628}
+    input:focus,select:focus,textarea:focus{outline:3px solid var(--tag);outline-offset:0;border-color:var(--brand)}
+    .submit{grid-column:1/-1;min-height:54px;border:0;border-radius:4px;background:var(--brand);color:#fff;font:700 17px var(--font);cursor:pointer}
+    .submit:hover{background:var(--brand-dark)}
     .submit:disabled{cursor:default}
     .form-msg{grid-column:1/-1;font-size:15px;font-weight:600;min-height:1.5em}
     .form-msg.ok{color:var(--ok)}.form-msg.err{color:#B3261E}
@@ -208,7 +213,7 @@
     .foot .logo span{color:#fff}
     .foot nav{display:flex;flex-wrap:wrap;gap:24px}
     .foot a{text-decoration:none}.foot a:hover{text-decoration:underline;text-underline-offset:4px}
-    .copy{padding-bottom:32px;font-size:14px;color:#AEB7C4}
+    .copy{padding-bottom:32px;font-size:14px;color:#B9B5D3}
 
     @media (max-width:640px){
       .wrap{padding-left:20px;padding-right:20px}
@@ -219,7 +224,7 @@
       .pos-head{flex-direction:column;gap:2px}
       .pos-actions .btn{padding:0 10px;font-size:14px}
     }
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lines .new{animation:none}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lines .new,.stamp{animation:none}}
   </style>
 </head>
 <body>
@@ -227,7 +232,7 @@
 <header>
   <div class="wrap bar">
     <a href="#top" class="logo" aria-label="WebPos, inicio">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#15233A"/><path d="M10 6.5h14v21l-2.33-1.75-2.34 1.75L17 25.75l-2.33 1.75-2.34-1.75L10 27.5z" fill="#F5CF3F"/><rect x="13" y="10.5" width="8" height="2" rx="1" fill="#15233A"/><rect x="13" y="14.5" width="5" height="2" rx="1" fill="#15233A"/><rect x="13" y="19.5" width="8" height="2.8" rx="1" fill="#15233A"/></svg>
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4B2FD6"/><path d="M14 10h36v25l-8 19-10-13-10 13-8-19z" fill="#FFFFFF"/><rect x="21" y="17" width="22" height="4.5" rx="2.25" fill="#4B2FD6"/><rect x="21" y="25.5" width="13" height="4.5" rx="2.25" fill="#4B2FD6"/></svg>
       <span>webpos</span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -239,7 +244,7 @@
     </nav>
     <a class="btn btn-solid" href="#contacto">Pedir demo</a>
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15233A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1838" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </div>
 </header>
@@ -456,7 +461,7 @@
 <footer>
   <div class="wrap foot">
     <a href="#top" class="logo" aria-label="WebPos, volver arriba">
-      <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#F5CF3F"/><path d="M10 6.5h14v21l-2.33-1.75-2.34 1.75L17 25.75l-2.33 1.75-2.34-1.75L10 27.5z" fill="#15233A"/><rect x="13" y="10.5" width="8" height="2" rx="1" fill="#F5CF3F"/><rect x="13" y="14.5" width="5" height="2" rx="1" fill="#F5CF3F"/><rect x="13" y="19.5" width="8" height="2.8" rx="1" fill="#F5CF3F"/></svg>
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4B2FD6"/><path d="M14 10h36v25l-8 19-10-13-10 13-8-19z" fill="#FFFFFF"/><rect x="21" y="17" width="22" height="4.5" rx="2.25" fill="#4B2FD6"/><rect x="21" y="25.5" width="13" height="4.5" rx="2.25" fill="#4B2FD6"/></svg>
       <span>webpos</span>
     </a>
     <nav aria-label="Pie de página">
@@ -501,6 +506,9 @@
     $('total').textContent = '$' + fmt(total);
     $('folio').textContent = String(folio).padStart(6, '0');
     const pts = Math.floor(total / 10000);
+    const st = document.querySelector('.stamp');
+    if (paid && !st) document.querySelector('.receipt').insertAdjacentHTML('beforeend', '<div class="stamp" aria-hidden="true">PAGADO</div>');
+    if (!paid && st) st.remove();
     $('foot').innerHTML = paid
       ? `<span class="paid">Pagado con débito</span><br>+${pts} puntos para el cliente`
       : (total ? `+${pts} puntos para el cliente` : 'Toca un producto para empezar');
